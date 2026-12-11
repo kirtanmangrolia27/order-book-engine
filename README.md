@@ -73,3 +73,12 @@ bench/                  synthetic-flow benchmark
 Multiple instruments with a symbol router, an ITCH/FIX-style message parser,
 self-trade prevention, and lock-free SPSC queues between a network thread
 and the matching thread.
+
+## Docker
+
+```bash
+docker build -t order-book-engine .   # compiles and runs the test suite on Linux (gcc 14)
+docker run --rm order-book-engine 1000000
+```
+
+CI builds this image and runs the benchmark in it on every push, alongside the g++/clang++ test matrix.
