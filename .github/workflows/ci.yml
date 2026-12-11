@@ -1,0 +1,16 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit + differential tests
+        run: make CXX=${{ matrix.cxx }} test
+      - name: Tests under AddressSanitizer + UBSan
+        run: make CXX=${{ matrix.cxx }} sanitize
+      - name: Benchmark (1M ops)
+        run: make CXX=${{ matrix.cxx }} build/bench && ./build/bench 1000000
