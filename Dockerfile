@@ -2,7 +2,7 @@
 FROM gcc:14 AS build
 WORKDIR /src
 COPY . .
-RUN make test && make build/bench
+RUN make test && make build/bench LDFLAGS=-static && g++ -std=c++20 -O3 -DNDEBUG -Iinclude -static src/orderbook.cpp bench/bench.cpp -o build/bench
 
 FROM debian:bookworm-slim
 COPY --from=build /src/build/bench /usr/local/bin/bench
